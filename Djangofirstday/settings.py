@@ -1,13 +1,14 @@
 """
 Saauzi — Django Settings
 ========================
+Last updated: 2026-11-21
+
 Project  : Saauzi E-Commerce
 Backend  : Django 6.1 + Django REST Framework
 Auth     : JWT (djangorestframework-simplejwt)
 Database : SQLite (development)
 Email    : Gmail SMTP via custom SSL backend
 """
-
 from pathlib import Path
 from datetime import timedelta
 
