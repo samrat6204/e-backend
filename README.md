@@ -45,3 +45,6 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver
 ```
+## Contributors
+- Samrat (owner)
+- Jenish (collaborator)
