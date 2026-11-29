@@ -16,11 +16,21 @@ Authentication:
 """
 
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from django.conf import settings
 from django.conf.urls.static import static
+from django.http import JsonResponse
+from django.views.static import serve
+
+
+def health_check(request):
+    """Lightweight health check endpoint for Render."""
+    return JsonResponse({"status": "ok"})
+
 
 urlpatterns = [
+    # ── Health Check (Render) ────────────────────────────────────────────────
+    path("health/", health_check, name="health_check"),
 
     # ── Django Admin Panel ───────────────────────────────────────────────────
     # Access at /admin/ — login with a superuser account.
@@ -36,8 +46,19 @@ urlpatterns = [
     # Example: GET /products/   POST /cart/add/
     # Used by React pages for products, categories, cart, orders.
     path("", include("app1.urls")),
+]
 
-# ── Media Files (development only) ───────────────────────────────────────────
-# Serves uploaded product images at /media/<filename> during development.
-# In production, serve media files via Nginx or a CDN instead.
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# ── Media Files ──────────────────────────────────────────────────────────────
+# In production on Render, enable SERVE_MEDIA=True only with a Persistent Disk
+# or migrate media uploads to external object storage (e.g., S3 / Cloudflare R2).
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif getattr(settings, "SERVE_MEDIA", False):
+    media_prefix = settings.MEDIA_URL.lstrip("/")
+    urlpatterns += [
+        re_path(
+            rf"^{media_prefix}(?P<path>.*)$",
+            serve,
+            {"document_root": settings.MEDIA_ROOT},
+        ),
+    ]

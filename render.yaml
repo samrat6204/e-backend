@@ -1,0 +1,34 @@
+databases:
+  - name: saauzi-db
+    databaseName: saauzi
+    user: saauzi
+    plan: free
+
+services:
+  - type: web
+    name: saauzi-backend
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn Djangofirstday.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2} --threads 4 --timeout 120"
+    healthCheckPath: "/health/"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.7"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: saauzi-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      # Set CORS_ALLOWED_ORIGINS (comma-separated) in Render Dashboard to lock down origins in production.
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "True"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
