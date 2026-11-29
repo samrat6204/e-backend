@@ -22,8 +22,10 @@ class User(AbstractUser):
 
 
 class Category(models.Model):
+    """A group of Products, like Electronics or Clothing."""
     name = models.CharField(max_length=100)
     description = models.CharField(max_length=100)
+   
 
     def __str__(self):
         return self.name
@@ -56,6 +58,7 @@ class Product(models.Model):
 
 
 class Cart(models.Model):
+    """One shopping cart per user, holding items before checkout."""
     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
     def __str__(self):
@@ -63,6 +66,7 @@ class Cart(models.Model):
 
 
 class CartDetails(models.Model):
+    """One product line inside a cart, with its price and quantity."""
     cart = models.ForeignKey(
         Cart, on_delete=models.CASCADE, related_name="cart_details"
     )
@@ -175,6 +179,7 @@ class Coupon(models.Model):
 # ============================================================
 
 class Order(models.Model):
+    """A placed order with delivery details, payment info and status."""
     class PaymentMethod(models.TextChoices):
         COD = "cod", "Cash on Delivery"
         ONLINE = "online", "Online Payment (QR)"
