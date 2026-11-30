@@ -48,3 +48,14 @@ python manage.py runserver
 ## Contributors
 - Samrat (owner)
 - Jenish (collaborator)
+
+## Data Models
+
+| Model | What it stores |
+|---|---|
+| User | Customers with name, unique phone and email |
+| Category, Product | Shop items with price, stock, image and rating |
+| Cart, CartDetails | A user's cart and the items in it |
+| Rating | 1 to 5 star reviews, one per user per product |
+| Coupon | Discount codes with expiry and usage limit |
+| Order, OrderItem | Checkout details, payment and order status |
