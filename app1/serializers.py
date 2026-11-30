@@ -28,6 +28,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         write_only=True,
         min_length=8
     )
+    gender = serializers.ChoiceField(
+        choices=User.Gender.choices
+    )
 
     class Meta:
         model = User
@@ -38,7 +41,9 @@ class RegisterSerializer(serializers.ModelSerializer):
             "full_name",
             "phone_number",
             "email",
-            "password",
+            "gender",
+            "password"
+            
         ]
 
     def create(self, validated_data):
@@ -48,7 +53,9 @@ class RegisterSerializer(serializers.ModelSerializer):
             full_name=validated_data["full_name"],
             phone_number=validated_data["phone_number"],
             email=validated_data["email"],
+            gender=validated_data["gender"],
             password=validated_data["password"],
+            
         )
 
         return user
@@ -94,6 +101,7 @@ class LoginSerializer(serializers.Serializer):
                 "full_name": user.full_name,
                 "email": user.email,
                 "phone_number": user.phone_number,
+                "gender": user.gender,
                 # True for admin (staff) accounts, False for customers
                 "is_admin": user.is_staff,
             },

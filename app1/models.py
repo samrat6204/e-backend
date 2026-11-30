@@ -13,9 +13,20 @@ from django.utils import timezone
 
 
 class User(AbstractUser):
+    class Gender(models.TextChoices):
+        MALE = "male", "Male"
+        FEMALE = "female", "Female"
+        OTHER = "other", "Other"
+        PREFER_NOT_TO_SAY = "prefer_not_to_say", "Prefer not to say"
+
     full_name = models.CharField(max_length=151)
     phone_number = models.CharField(max_length=21, unique=True)
     email = models.EmailField(unique=True)
+    gender = models.CharField(
+        max_length=20,
+        choices=Gender.choices,
+        default=Gender.PREFER_NOT_TO_SAY,
+    )
 
     def __str__(self):
         return self.username
