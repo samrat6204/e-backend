@@ -210,8 +210,8 @@ class Order(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="orders")
 
     # delivery details (saved on the order, so later profile changes don't alter it)
-    full_name = models.CharField(max_length=150)
-    phone_number = models.CharField(max_length=20)
+    full_name = models.CharField(max_length=151)
+    phone_number = models.CharField(max_length=21)
     address = models.CharField(max_length=500)
     note = models.CharField(max_length=500, blank=True)
 
