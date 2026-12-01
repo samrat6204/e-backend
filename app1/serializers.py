@@ -29,7 +29,8 @@ class RegisterSerializer(serializers.ModelSerializer):
         min_length=8
     )
     gender = serializers.ChoiceField(
-        choices=User.Gender.choices
+        choices=User.Gender.choices,
+        default=User.Gender.PREFER_NOT_TO_SAY,
     )
 
     class Meta:
