@@ -1206,19 +1206,27 @@ def place_order(request):
                 )
             }
 
+            stock_requirements = {}
+            for item in cart_items:
+                if item.quantity <= 0:
+                    raise OrderError(f"Invalid quantity for {item.product.name}.")
+
+                stock_requirements[item.product_id] = (
+                    stock_requirements.get(item.product_id, 0) + item.quantity
+                )
+
+            for product_id, required_quantity in stock_requirements.items():
+                product = products[product_id]
+                if required_quantity > product.quantity:
+                    raise OrderError(
+                        f"Only {product.quantity} of '{product.name}' left in stock."
+                    )
+
             subtotal = Decimal("0")
             order_lines = []
 
             for item in cart_items:
                 product = products[item.product_id]
-
-                if item.quantity <= 0:
-                    raise OrderError(f"Invalid quantity for {product.name}.")
-
-                if item.quantity > product.quantity:
-                    raise OrderError(
-                        f"Only {product.quantity} of '{product.name}' left in stock."
-                    )
 
                 # always use the CURRENT product price, not the old cart price
                 line_total = product.price * item.quantity
@@ -1252,8 +1260,9 @@ def place_order(request):
                     quantity=qty,
                 )
 
-                # reduce stock
-                product.quantity -= qty
+            for product_id, required_quantity in stock_requirements.items():
+                product = products[product_id]
+                product.quantity -= required_quantity
                 product.save(update_fields=["quantity"])
 
             # remove only the ordered items from the cart (others stay)
