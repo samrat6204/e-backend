@@ -377,7 +377,7 @@ class CouponSerializer(serializers.ModelSerializer):
 
     def validate_usage_limit(self, value):
         if value is not None and value < 1:
-            raise serializers.ValidationError("Usage limit must be at least 1.")
+            raise serializers.ValidationError("Usage limit must be at least 1.ok")
         return value
 
     def validate(self, data):
@@ -398,12 +398,12 @@ class CouponSerializer(serializers.ModelSerializer):
             and discount_value > 100
         ):
             raise serializers.ValidationError(
-                {"discount_value": "Percentage cannot be more than 100."}
+                {"discount_value": "Percentage cannot be more than 100.Ok"}
             )
 
         if expiry_date and expiry_date <= start_date:
             raise serializers.ValidationError(
-                {"expiry_date": "Expiry date must be after the start date."}
+                {"expiry_date": "Expiry date must be after the start date.ok"}
             )
 
         # a usage limit lower than the times already used makes no sense
@@ -514,7 +514,7 @@ class PlaceOrderSerializer(serializers.Serializer):
     def validate_address(self, value):
         value = strip_tags(value).strip()
         if not value:
-            raise serializers.ValidationError("Delivery address is required.")
+            raise serializers.ValidationError("Delivery address is required.Make sure to provide valide address")
         return value
 
     def validate_note(self, value):
@@ -529,6 +529,6 @@ class PlaceOrderSerializer(serializers.Serializer):
             and not data.get("terms_accepted")
         ):
             raise serializers.ValidationError(
-                {"terms_accepted": "You must accept the terms and conditions for Cash on Delivery."}
+                {"terms_accepted": "You must accept the terms and conditions for Cash on Delivery.Until and unless you cant move forward"}
             )
         return data
